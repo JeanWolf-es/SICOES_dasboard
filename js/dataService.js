@@ -2,7 +2,7 @@ import { parseCsvAsync, parseIndiceCsv } from './csvParser.js';
 import { enrichRecords } from './classifier.js';
 
 const BASE_RAW_URL =
-  'https://raw.githubusercontent.com/mauforonda/convocatorias_publicas/master';
+  'https://raw.githubusercontent.com/sociedatos/bo-convocatorias_publicas/master';
 
 // In-memory cache: fileId (e.g. '202208') -> { records, hasNumericAmount }
 const monthCache = new Map();
@@ -38,15 +38,13 @@ export function resolvePeriodFiles(periodKey, indice) {
       return sorted.slice(0, 1).map((m) => m.fileId);
     case 'recent3':
       return sorted.slice(0, 3).map((m) => m.fileId);
-    case 'year2022':
-      return sorted.filter((m) => m.fileId.startsWith('2022')).map((m) => m.fileId);
-    case 'year2021':
-      return sorted.filter((m) => m.fileId.startsWith('2021')).map((m) => m.fileId);
-    case 'year2020':
-      return sorted.filter((m) => m.fileId.startsWith('2020')).map((m) => m.fileId);
     case 'all':
       return sorted.map((m) => m.fileId);
     default:
+      if (periodKey.startsWith('year')) {
+        const yearPrefix = periodKey.slice(4);
+        return sorted.filter((m) => m.fileId.startsWith(yearPrefix)).map((m) => m.fileId);
+      }
       // Specific month fileId
       return [periodKey];
   }

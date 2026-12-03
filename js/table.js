@@ -192,10 +192,11 @@ function openDetailModal(rec) {
     ['Fecha Adjudicación / Desierta', rec.fechaAdjudicacion || '—'],
     ['Precio Referencial', rec.monto !== null ? `Bs. ${rec.monto.toLocaleString('es-BO')}` : 'N/D en fuente'],
     ['Normativa', rec.normativa || '—'],
-    ['Persona de Contacto', rec.contacto || '—', true],
-    ['Formularios', rec.formularios || '—', true],
-    ['Archivos', rec.archivos || '—', true]
+    ['Persona de Contacto', rec.contacto || '—', true]
   ];
+
+  if (rec.formularios) fields.push(['Formularios', rec.formularios, true]);
+  if (rec.archivos) fields.push(['Archivos', rec.archivos, true]);
 
   bodyEl.innerHTML = fields
     .map(

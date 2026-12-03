@@ -67,21 +67,32 @@ export async function parseCsvAsync(text) {
   );
   const amountIdx = amountKey ? colIndex[amountKey.toLowerCase()] : -1;
 
-  const idxCuce = colIndex['cuce'] ?? 0;
-  const idxEntidad = colIndex['entidad'] ?? 1;
-  const idxTipo = colIndex['tipo de contratación'] ?? colIndex['tipo de contratacion'] ?? 2;
-  const idxModalidad = colIndex['modalidad'] ?? 3;
-  const idxObjeto = colIndex['objeto de contratación'] ?? colIndex['objeto de contratacion'] ?? 4;
-  const idxEstado = colIndex['estado'] ?? 5;
-  const idxSubasta = colIndex['subasta'] ?? 6;
-  const idxFechaPres = colIndex['fecha presentación'] ?? colIndex['fecha presentacion'] ?? 7;
-  const idxFechaPub = colIndex['fecha publicación'] ?? colIndex['fecha publicacion'] ?? 8;
-  const idxArchivos = colIndex['archivos'] ?? 9;
-  const idxFormularios = colIndex['formularios'] ?? 10;
-  const idxContacto = colIndex['persona contacto'] ?? 11;
-  const idxFechaAdj = colIndex['fecha adjudicación / desierta'] ?? colIndex['fecha adjudicacion / desierta'] ?? 12;
-  const idxDepto = colIndex['departamento'] ?? 13;
-  const idxNormativa = colIndex['normativa'] ?? 14;
+  const getColIdx = (...names) => {
+    for (const name of names) {
+      if (name in colIndex) return colIndex[name];
+    }
+    return -1;
+  };
+
+  const idxCuce = getColIdx('cuce');
+  const idxEntidad = getColIdx('entidad');
+  const idxTipo = getColIdx('tipo_de_contratacion', 'tipo de contratación', 'tipo de contratacion');
+  const idxModalidad = getColIdx('modalidad');
+  const idxObjeto = getColIdx('objeto_de_contratacion', 'objeto de contratación', 'objeto de contratacion');
+  const idxEstado = getColIdx('estado');
+  const idxSubasta = getColIdx('subasta');
+  const idxFechaPres = getColIdx('fecha_presentacion', 'fecha presentación', 'fecha presentacion');
+  const idxFechaPub = getColIdx('fecha_publicacion', 'fecha publicación', 'fecha publicacion');
+  const idxArchivos = getColIdx('archivos');
+  const idxFormularios = getColIdx('formularios');
+  const idxContacto = getColIdx('persona_contacto', 'persona contacto');
+  const idxFechaAdj = getColIdx(
+    'fecha_adjudicacion_desierta',
+    'fecha adjudicación / desierta',
+    'fecha adjudicacion / desierta'
+  );
+  const idxDepto = getColIdx('departamento');
+  const idxNormativa = getColIdx('normativa');
 
   const records = [];
   let hasNumericAmount = false;
@@ -102,22 +113,24 @@ export async function parseCsvAsync(text) {
       }
     }
 
+    const col = (idx) => (idx !== -1 ? cols[idx] || '' : '');
+
     records.push({
-      cuce: cols[idxCuce] || '',
-      entidad: cols[idxEntidad] || 'Sin entidad',
-      tipo: cols[idxTipo] || '',
-      modalidad: cols[idxModalidad] || 'N/D',
-      objeto: cols[idxObjeto] || '',
-      estado: cols[idxEstado] || 'Desconocido',
-      subasta: (cols[idxSubasta] || '').toLowerCase() === 'true',
-      fechaPresentacion: cols[idxFechaPres] || '',
-      fechaPublicacion: cols[idxFechaPub] || '',
-      archivos: cols[idxArchivos] || '',
-      formularios: cols[idxFormularios] || '',
-      contacto: cols[idxContacto] || '',
-      fechaAdjudicacion: cols[idxFechaAdj] || '',
-      departamento: cols[idxDepto] || 'Sin especificar',
-      normativa: cols[idxNormativa] || '',
+      cuce: col(idxCuce),
+      entidad: col(idxEntidad) || 'Sin entidad',
+      tipo: col(idxTipo),
+      modalidad: col(idxModalidad) || 'N/D',
+      objeto: col(idxObjeto),
+      estado: col(idxEstado) || 'Desconocido',
+      subasta: col(idxSubasta).toLowerCase() === 'true',
+      fechaPresentacion: col(idxFechaPres),
+      fechaPublicacion: col(idxFechaPub),
+      archivos: col(idxArchivos),
+      formularios: col(idxFormularios),
+      contacto: col(idxContacto),
+      fechaAdjudicacion: col(idxFechaAdj),
+      departamento: col(idxDepto) || 'Sin especificar',
+      normativa: col(idxNormativa),
       monto: amount
     });
 

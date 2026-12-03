@@ -17,11 +17,13 @@ El panel ofrece una interfaz analítica oscura de alta densidad (optimizada para
 
 Los datos consumidos por esta aplicación son adquiridos directamente desde el repositorio abierto en GitHub:
 
-- **Repositorio:** [https://github.com/mauforonda/convocatorias_publicas](https://github.com/mauforonda/convocatorias_publicas)
+- **Repositorio:** [https://github.com/sociedatos/bo-convocatorias_publicas](https://github.com/sociedatos/bo-convocatorias_publicas)
+- **Cobertura en `indice.csv`:** registros mensuales indexados desde diciembre de 2011 (`2011-12`) hasta el mes en curso, con actualización diaria automatizada.
 
-**Sin los datos del repositorio [convocatorias_publicas](https://github.com/mauforonda/convocatorias_publicas) no se podría haber logrado este proyecto.** Su recopilación, estructuración y publicación abierta hacen posible el monitoreo ciudadano y el análisis transparente de las compras estatales en Bolivia.
+**Sin los datos del repositorio [bo-convocatorias_publicas](https://github.com/sociedatos/bo-convocatorias_publicas) no se podría haber logrado este proyecto.** Su recopilación, estructuración y publicación abierta hacen posible el monitoreo ciudadano y el análisis transparente de las compras estatales en Bolivia.
 
-### Enlaces del autor del repositorio de datos (Mauricio Foronda)
+### Enlaces de referencia (Sociedatos / Mauricio Foronda)
 
+- **Repositorio de datos:** [https://github.com/sociedatos/bo-convocatorias_publicas](https://github.com/sociedatos/bo-convocatorias_publicas)
 - **Observable:** [https://observablehq.com/@mauforonda](https://observablehq.com/@mauforonda)
 - **LinkedIn:** [https://bo.linkedin.com/in/mauforonda](https://bo.linkedin.com/in/mauforonda)

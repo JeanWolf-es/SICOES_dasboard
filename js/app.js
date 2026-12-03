@@ -58,19 +58,32 @@ function populatePeriodOptions(indice) {
   const select = document.getElementById('period-select');
   if (!select) return;
 
+  const sorted = [...indice].sort((a, b) => b.fileId.localeCompare(a.fileId));
+  const years = [...new Set(sorted.map((m) => m.fileId.slice(0, 4)))];
+
+  const yearGroup = document.createElement('optgroup');
+  yearGroup.label = 'Gestiones (Años)';
+  yearGroup.className = 'bg-surface-container text-outline';
+  years.forEach((yr) => {
+    const opt = document.createElement('option');
+    opt.value = `year${yr}`;
+    opt.className = 'bg-surface-container text-on-surface';
+    opt.textContent = `Gestión ${yr}`;
+    yearGroup.appendChild(opt);
+  });
+  select.appendChild(yearGroup);
+
   const group = document.createElement('optgroup');
   group.label = 'Meses individuales';
   group.className = 'bg-surface-container text-outline';
 
-  [...indice]
-    .sort((a, b) => b.fileId.localeCompare(a.fileId))
-    .forEach((m) => {
-      const opt = document.createElement('option');
-      opt.value = m.fileId;
-      opt.className = 'bg-surface-container text-on-surface';
-      opt.textContent = `${m.mes.slice(0, 7)} (${m.convocatorias.toLocaleString('es-BO')} proc.)`;
-      group.appendChild(opt);
-    });
+  sorted.forEach((m) => {
+    const opt = document.createElement('option');
+    opt.value = m.fileId;
+    opt.className = 'bg-surface-container text-on-surface';
+    opt.textContent = `${m.mes.slice(0, 7)} (${m.convocatorias.toLocaleString('es-BO')} proc.)`;
+    group.appendChild(opt);
+  });
 
   select.appendChild(group);
   indicePopulated = true;
